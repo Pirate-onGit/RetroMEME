@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$PIXEL - 8-Bit Meme Coin</title>
+  <meta name="description" content="$PIXEL - The most retro meme coin on Solana. Straight outta the 90s arcade!">
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="retrostyle.css">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <!-- Loading Screen -->
+  <div class="loader-wrapper" id="loader">
+    <div class="loader-content">
+      <div class="pixel-logo">$PIXEL</div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+      </div>
+      <p class="loading-text">LOADING...</p>
+    </div>
+  </div>
+
+  <!-- Scanlines Effect Overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="pixel-icon">█</span>
+      <span>$PIXEL</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#how-to-buy">HOW TO BUY</a>
+      <a href="#chart">CHART</a>
+      <a href="#tokenomics">TOKENOMICS</a>
+      <a href="#game">PLAY</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle">
+      <span>☰</span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#about">ABOUT</a>
+    <a href="#how-to-buy">HOW TO BUY</a>
+    <a href="#chart">CHART</a>
+    <a href="#tokenomics">TOKENOMICS</a>
+    <a href="#game">PLAY</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="pixel-art-logo">
+          <div class="pixel-row">████████</div>
+          <div class="pixel-row">██░░░░██</div>
+          <div class="pixel-row">██░██░██</div>
+          <div class="pixel-row">██░░░░██</div>
+          <div class="pixel-row">████████</div>
+        </div>
+        <h1 class="glitch" data-text="$PIXEL">$PIXEL</h1>
+        <p class="tagline">THE MOST RETRO MEME COIN ON SOLANA</p>
+        <p class="subtitle">PRESS START TO MOON</p>
+        
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">
+            <span>▶ BUY NOW</span>
+          </a>
+          <button class="btn btn-secondary" id="copy-ca">
+            <span>📋 COPY CA</span>
+          </button>
+        </div>
+
+        <div class="score-board">
+          <div class="score-item">
+            <span class="label">HIGH SCORE:</span>
+            <span class="value" id="highScore">999999</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section id="stats" class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">HOLDERS</div>
+          <div class="stat-value" id="holders">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">MARKET CAP</div>
+          <div class="stat-value" id="marketcap">$0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">LIQUIDITY</div>
+          <div class="stat-value" id="liquidity">$0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TAX</div>
+          <div class="stat-value">0%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        ABOUT $PIXEL
+        <span class="title-bracket">]</span>
+      </h2>
+      
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span>SYSTEM INFO</span>
+          <span class="blink">_</span>
+        </div>
+        <div class="terminal-content">
+          <p>> INITIALIZING $PIXEL PROTOCOL...</p>
+          <p>> FAIR LAUNCH: CONFIRMED ✓</p>
+          <p>> LIQUIDITY: BURNED FOREVER ✓</p>
+          <p>> COMMUNITY: 100% BASED ✓</p>
+          <p>> VIBES: MAXIMUM RETRO ✓</p>
+          <p>> STATUS: READY TO MOON ✓</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="pixel-icon-large">🕹️</div>
+          <h3>RETRO GAMING</h3>
+          <p>Classic arcade vibes from the golden age</p>
+        </div>
+        <div class="feature-card">
+          <div class="pixel-icon-large">🔥</div>
+          <h3>LP BURNED</h3>
+          <p>Liquidity locked forever in the blockchain</p>
+        </div>
+        <div class="feature-card">
+          <div class="pixel-icon-large">👾</div>
+          <h3>COMMUNITY</h3>
+          <p>Built by gamers for gamers</p>
+        </div>
+        <div class="feature-card">
+          <div class="pixel-icon-large">⚡</div>
+          <h3>ZERO TAX</h3>
+          <p>No buy tax, no sell tax, just gaming</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Buy Section -->
+  <section id="how-to-buy" class="how-to-buy">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        PLAYER GUIDE
+        <span class="title-bracket">]</span>
+      </h2>
+
+      <div class="quest-container">
+        <div class="quest-item">
+          <div class="quest-number">LEVEL 1</div>
+          <div class="quest-content">
+            <h3>GET PHANTOM WALLET</h3>
+            <p>Download from phantom.app or your mobile app store. This is your inventory!</p>
+            <div class="quest-xp">+100 XP</div>
+          </div>
+        </div>
+
+        <div class="quest-item">
+          <div class="quest-number">LEVEL 2</div>
+          <div class="quest-content">
+            <h3>ACQUIRE SOL COINS</h3>
+            <p>Buy Solana from any exchange like Coinbase. Transfer to your wallet!</p>
+            <div class="quest-xp">+200 XP</div>
+          </div>
+        </div>
+
+        <div class="quest-item">
+          <div class="quest-number">LEVEL 3</div>
+          <div class="quest-content">
+            <h3>ENTER RAYDIUM PORTAL</h3>
+            <p>Navigate to raydium.io and connect your Phantom wallet.</p>
+            <div class="quest-xp">+300 XP</div>
+          </div>
+        </div>
+
+        <div class="quest-item">
+          <div class="quest-number">BOSS</div>
+          <div class="quest-content">
+            <h3>SWAP FOR $PIXEL</h3>
+            <p>Paste the contract address, swap your SOL, and join the pixel army!</p>
+            <div class="quest-xp">+1000 XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart Section -->
+  <section id="chart" class="chart">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        PRICE MONITOR
+        <span class="title-bracket">]</span>
+      </h2>
+
+      <div class="chart-selector">
+        <button class="chart-btn active" data-chart="dexscreener">
+          <span>DEXSCREENER</span>
+        </button>
+        <button class="chart-btn" data-chart="dextools">
+          <span>DEXTOOLS</span>
+        </button>
+      </div>
+
+      <div class="chart-container">
+        <iframe id="chartFrame" class="chart-iframe" src="https://dexscreener.com/solana/YOUR_TOKEN_ADDRESS?embed=1&theme=dark&trades=0&info=0"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokenomics Section -->
+  <section id="tokenomics" class="tokenomics">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        GAME STATS
+        <span class="title-bracket">]</span>
+      </h2>
+
+      <div class="token-grid">
+        <div class="token-box">
+          <div class="token-icon">💎</div>
+          <div class="token-label">TOTAL SUPPLY</div>
+          <div class="token-value">1,000,000,000</div>
+          <div class="token-bar">
+            <div class="token-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <div class="token-icon">🌊</div>
+          <div class="token-label">LIQUIDITY POOL</div>
+          <div class="token-value">90%</div>
+          <div class="token-bar">
+            <div class="token-bar-fill" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <div class="token-icon">💸</div>
+          <div class="token-label">BUY/SELL TAX</div>
+          <div class="token-value">0%</div>
+          <div class="token-bar">
+            <div class="token-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <div class="token-icon">📢</div>
+          <div class="token-label">MARKETING</div>
+          <div class="token-value">5%</div>
+          <div class="token-bar">
+            <div class="token-bar-fill" style="width: 5%"></div>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <div class="token-icon">👥</div>
+          <div class="token-label">TEAM WALLET</div>
+          <div class="token-value">5%</div>
+          <div class="token-bar">
+            <div class="token-bar-fill" style="width: 5%"></div>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <div class="token-icon">🔥</div>
+          <div class="token-label">LP BURNED</div>
+          <div class="token-value">FOREVER</div>
+          <div class="token-bar">
+            <div class="token-bar-fill burning" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section id="roadmap" class="roadmap">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        CAMPAIGN MAP
+        <span class="title-bracket">]</span>
+      </h2>
+
+      <div class="roadmap-container">
+        <div class="roadmap-stage completed">
+          <div class="stage-marker">✓</div>
+          <div class="stage-content">
+            <h3>STAGE 1: GENESIS</h3>
+            <p>Token launch on Raydium • Website goes live • Community formation</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stage active">
+          <div class="stage-marker">▶</div>
+          <div class="stage-content">
+            <h3>STAGE 2: EXPANSION</h3>
+            <p>1000+ Holders • Social media blitz • Influencer partnerships</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="stage-marker">○</div>
+          <div class="stage-content">
+            <h3>STAGE 3: RECOGNITION</h3>
+            <p>CoinGecko listing • CoinMarketCap listing • Major marketing push</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="stage-marker">○</div>
+          <div class="stage-content">
+            <h3>STAGE 4: ASCENSION</h3>
+            <p>CEX listings • NFT collection drop • Exclusive merch store</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stage boss">
+          <div class="stage-marker">👑</div>
+          <div class="stage-content">
+            <h3>FINAL BOSS: THE MOON</h3>
+            <p>Top 100 market cap • Global recognition • Legendary status achieved</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Game Section -->
+  <section id="game" class="game-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-bracket">[</span>
+        ARCADE ZONE
+        <span class="title-bracket">]</span>
+      </h2>
+
+      <div class="game-box">
+        <div class="game-screen">
+          <div class="game-title">PIXEL RUNNER</div>
+          <div class="game-instructions">
+            <p>PRESS SPACEBAR TO JUMP</p>
+            <p>AVOID THE OBSTACLES!</p>
+          </div>
+          <div class="game-start">
+            <button class="btn btn-game" id="startGame">
+              <span>▶ START GAME</span>
+            </button>
+          </div>
+          <canvas id="gameCanvas" width="600" height="300"></canvas>
+          <div class="game-score">
+            SCORE: <span id="gameScore">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="cta" class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>READY PLAYER ONE?</h2>
+        <p>Join the most retro community in crypto!</p>
+        <a href="#" class="btn btn-primary btn-large">
+          <span>▶ BUY $PIXEL NOW</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="pixel-icon">█</span>
+          <span>$PIXEL</span>
+        </div>
+        
+        <div class="footer-links">
+          <div class="social-links">
+            <a href="#" class="social-btn">
+              <i class="fa-brands fa-telegram"></i>
+            </a>
+            <a href="#" class="social-btn">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="#" class="social-btn">
+              <i class="fa-brands fa-discord"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="contract-box" id="contractBox">
+          <div class="contract-label">CONTRACT ADDRESS:</div>
+          <div class="contract-address">0x000...000</div>
+          <div class="click-hint">[CLICK TO COPY]</div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 $PIXEL • POWERED BY SOLANA • BUILT BY PIRATE-X</p>
+          <p class="blink">PIXEL_</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="retroscript.js"></script>
+</body>
+</html>
